@@ -115,3 +115,35 @@ El informe se redactó en LaTeX (Overleaf) con la estructura de la plantilla del
 
 - La contraseña `redes2026` es solo para este entorno de pruebas.
 - El servidor se configuró sin TLS a propósito: el análisis del tráfico en texto legible es parte del objetivo de la tarea.
+
+## Tarea 3 — Inyección y Modificación de Tráfico con Scapy
+
+Se agregó un tercer contenedor (`mitm`) que comparte la red del contenedor `cliente` (`network_mode: service:cliente`) para interceptar y modificar en tiempo real el tráfico del protocolo PostgreSQL, usando Scapy y NetfilterQueue sobre reglas de `iptables` (NFQUEUE).
+
+### Cómo reproducir
+
+```bash
+docker compose up -d --build mitm
+docker exec -it mitm bash
+iptables -I OUTPUT -p tcp --dport 5432 -j NFQUEUE --queue-num 0
+iptables -I INPUT  -p tcp --sport 5432 -j NFQUEUE --queue-num 0
+python3 /work/intercept.py <modo>
+```
+
+Modos disponibles: `fuzz1`, `fuzz2` (inyecciones de fuzzing), `mod_startup`, `mod_qlen`, `mod_rowdesc` (modificaciones de campos del protocolo).
+
+Desde otra terminal, conectar el cliente y disparar con el marcador `FUZZMARKER`:
+```bash
+docker exec -it pg-cliente pgcli -h 172.28.0.10 -U postgres
+# dentro de pgcli: SELECT 1 AS FUZZMARKER;
+```
+
+### Métricas de red
+
+Se midieron delay y pérdida de paquetes con `tc netem` sobre la interfaz `eth0` del contenedor `mitm`, usando `benchmark.py` para medir throughput (queries/s) y `graficos.py` para generar los gráficos métrica vs throughput.
+
+### Video de la Tarea 3
+[Pendiente: agregar enlace del video]
+
+### Informe
+El informe acumulativo (Tareas 2 y 3) está en Overleaf: [Pendiente: agregar enlace si corresponde, o indicar que se entrega por Canvas].

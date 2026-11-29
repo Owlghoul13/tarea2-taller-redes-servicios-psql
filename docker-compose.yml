@@ -22,6 +22,20 @@ services:
       red-psql:
         ipv4_address: 172.28.0.20
 
+  mitm:
+    build: ./mitm
+    container_name: mitm
+    network_mode: "service:cliente"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    depends_on:
+      - cliente
+    volumes:
+      - ./mitm:/work
+    stdin_open: true
+    tty: true
+
 networks:
   red-psql:
     driver: bridge
