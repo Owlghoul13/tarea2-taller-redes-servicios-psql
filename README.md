@@ -146,4 +146,4 @@ Se midieron delay y pérdida de paquetes con `tc netem` sobre la interfaz `eth0`
 https://www.youtube.com/watch?v=C_r4kupHBvc
 
 ### Informe
-El informe acumulativo (Tareas 2 y 3) está en Overleaf: [Pendiente: agregar enlace si corresponde, o indicar que se entrega por Canvas].
+El informe acumulativo entregado en canvas.
