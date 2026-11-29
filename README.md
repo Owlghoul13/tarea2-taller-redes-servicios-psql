@@ -143,7 +143,7 @@ docker exec -it pg-cliente pgcli -h 172.28.0.10 -U postgres
 Se midieron delay y pérdida de paquetes con `tc netem` sobre la interfaz `eth0` del contenedor `mitm`, usando `benchmark.py` para medir throughput (queries/s) y `graficos.py` para generar los gráficos métrica vs throughput.
 
 ### Video de la Tarea 3
-[Pendiente: agregar enlace del video]
+https://www.youtube.com/watch?v=C_r4kupHBvc
 
 ### Informe
 El informe acumulativo (Tareas 2 y 3) está en Overleaf: [Pendiente: agregar enlace si corresponde, o indicar que se entrega por Canvas].
