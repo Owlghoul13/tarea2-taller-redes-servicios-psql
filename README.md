@@ -1,4 +1,4 @@
-# Tarea 2 – Taller de Redes y Servicios: protocolo PSQL (PostgreSQL + pgcli)
+# Tarea 2 y 3 – Taller de Redes y Servicios: protocolo PSQL (PostgreSQL + pgcli)
 
 Universidad Diego Portales · Facultad de Ingeniería y Ciencias · Taller de Redes y Servicios · 2026-2
 
